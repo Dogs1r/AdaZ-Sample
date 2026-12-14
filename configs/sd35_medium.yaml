@@ -1,0 +1,167 @@
+model:
+  adapter: sd35
+  model_id: stabilityai/stable-diffusion-3.5-medium
+  dtype: bfloat16
+  height: 1024
+  width: 1024
+  offload_text_encoders: true   # Move T5/CLIP to CPU after encoding so 16GB GPUs run denoising at 100% GPU speed
+  enable_vae_slicing: true
+  enable_vae_tiling: false
+
+sampling:
+  num_steps: 28
+  gamma_1: 4.5
+  gamma_2: 0.0
+  negative_prompt: ""
+  seed: 42
+
+baselines:
+  standard:
+    method: standard
+    num_steps: 28
+  standard_fast:
+    method: standard
+    num_steps: 17
+  z_sampling:
+    method: z_sampling
+    num_steps: 28
+    lambda_step: 17             # First ~60% steps apply explicit zigzag reflection
+    gamma_2: 0.0
+  z2_sampling:
+    method: z2_sampling
+    num_steps: 28
+    window: [0.0, 0.85]
+    z2_eta: 0.25
+    gamma_2: 0.0
+  z2_fast:
+    method: z2_sampling
+    num_steps: 17
+    window: [0.0, 0.85]
+    z2_eta: 0.25
+    gamma_2: 0.0
+  static_hybrid:
+    method: adaz_sampling
+    num_steps: 28
+    static_mode: true           # Fixed schedule with same average NFE for ablation
+    static_exact_steps: [3, 6, 9]
+    static_skip_steps: [15, 18, 21, 23]
+    static_single_start: 22
+  adaz_fast:
+    method: adaz_sampling
+    num_steps: 28
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.55]
+    tau_exact: 1.2807
+    max_exact_reflections: 2
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.60
+    tau_branch_curv: 1.1748
+    tau_branch_energy: 0.0208
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: true
+    protected_first_steps: 3
+    protected_last_steps: 2
+    tau_skip: 0.0774
+    max_consecutive_skips: 2
+    forecast_order: 1
+  adaz_balanced:
+    method: adaz_sampling
+    num_steps: 28
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 1.0146
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.65
+    tau_branch_curv: 1.0536
+    tau_branch_energy: 0.0178
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: true
+    protected_first_steps: 3
+    protected_last_steps: 2
+    tau_skip: 0.0664
+    max_consecutive_skips: 1
+    forecast_order: 1
+  adaz_quality:
+    method: adaz_sampling
+    num_steps: 28
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.65]
+    tau_exact: 0.8731
+    max_exact_reflections: 6
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.72
+    tau_branch_curv: 0.9057
+    tau_branch_energy: 0.0144
+    cached_guidance_decay: 0.90
+    enable_m3_step_skipping: true
+    protected_first_steps: 4
+    protected_last_steps: 3
+    tau_skip: 0.0545
+    max_consecutive_skips: 1
+    forecast_order: 1
+  ablation_m1_only:
+    method: adaz_sampling
+    num_steps: 28
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 1.0146
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: false
+    enable_m3_step_skipping: false
+  ablation_m1_m2:
+    method: adaz_sampling
+    num_steps: 28
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 1.0146
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.65
+    tau_branch_curv: 1.0536
+    tau_branch_energy: 0.0178
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: false
+  ablation_order0:
+    method: adaz_sampling
+    num_steps: 28
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 1.0146
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.65
+    tau_branch_curv: 1.0536
+    tau_branch_energy: 0.0178
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: true
+    protected_first_steps: 3
+    protected_last_steps: 2
+    tau_skip: 0.0664
+    max_consecutive_skips: 1
+    forecast_order: 0
+  ablation_order2:
+    method: adaz_sampling
+    num_steps: 28
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 1.0146
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.65
+    tau_branch_curv: 1.0536
+    tau_branch_energy: 0.0178
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: true
+    protected_first_steps: 3
+    protected_last_steps: 2
+    tau_skip: 0.0664
+    max_consecutive_skips: 1
+    forecast_order: 2

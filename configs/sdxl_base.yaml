@@ -1,0 +1,167 @@
+model:
+  adapter: sdxl
+  model_id: stabilityai/stable-diffusion-xl-base-1.0
+  dtype: float16
+  height: 1024
+  width: 1024
+  offload_text_encoders: false  # SDXL FP16 fits completely in 16GB GPU VRAM (~7GB)
+  enable_vae_slicing: true
+  enable_vae_tiling: false
+
+sampling:
+  num_steps: 30
+  gamma_1: 5.5
+  gamma_2: 0.0
+  negative_prompt: ""
+  seed: 42
+
+baselines:
+  standard:
+    method: standard
+    num_steps: 30
+  standard_fast:
+    method: standard
+    num_steps: 18
+  z_sampling:
+    method: z_sampling
+    num_steps: 30
+    lambda_step: 20
+    gamma_2: 0.0
+  z2_sampling:
+    method: z2_sampling
+    num_steps: 30
+    window: [0.0, 0.85]
+    z2_eta: 0.25
+    gamma_2: 0.0
+  z2_fast:
+    method: z2_sampling
+    num_steps: 18
+    window: [0.0, 0.85]
+    z2_eta: 0.25
+    gamma_2: 0.0
+  adaz_fast:
+    method: adaz_sampling
+    num_steps: 30
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.55]
+    tau_exact: 1.0243
+    max_exact_reflections: 2
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.60
+    tau_branch_curv: 0.5531
+    tau_branch_energy: 0.0157
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: true
+    protected_first_steps: 3
+    protected_last_steps: 2
+    tau_skip: 0.0388
+    max_consecutive_skips: 2
+    forecast_order: 1
+  adaz_balanced:
+    method: adaz_sampling
+    num_steps: 30
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 0.8346
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.65
+    tau_branch_curv: 0.4377
+    tau_branch_energy: 0.0123
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: true
+    protected_first_steps: 3
+    protected_last_steps: 2
+    tau_skip: 0.0323
+    max_consecutive_skips: 1
+    forecast_order: 1
+  adaz_quality:
+    method: adaz_sampling
+    num_steps: 30
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.65]
+    tau_exact: 0.7341
+    max_exact_reflections: 6
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.72
+    tau_branch_curv: 0.3528
+    tau_branch_energy: 0.0091
+    cached_guidance_decay: 0.90
+    enable_m3_step_skipping: true
+    protected_first_steps: 4
+    protected_last_steps: 3
+    tau_skip: 0.0216
+    max_consecutive_skips: 1
+    forecast_order: 1
+  static_hybrid:
+    method: adaz_sampling
+    num_steps: 30
+    static_mode: true
+    static_exact_steps: [3, 6, 9]
+    static_skip_steps: [16, 19, 22, 25]
+    static_single_start: 23
+  ablation_m1_only:
+    method: adaz_sampling
+    num_steps: 30
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 0.8346
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: false
+    enable_m3_step_skipping: false
+  ablation_m1_m2:
+    method: adaz_sampling
+    num_steps: 30
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 0.8346
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.65
+    tau_branch_curv: 0.4377
+    tau_branch_energy: 0.0123
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: false
+  ablation_order0:
+    method: adaz_sampling
+    num_steps: 30
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 0.8346
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.65
+    tau_branch_curv: 0.4377
+    tau_branch_energy: 0.0123
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: true
+    protected_first_steps: 3
+    protected_last_steps: 2
+    tau_skip: 0.0323
+    max_consecutive_skips: 1
+    forecast_order: 0
+  ablation_order2:
+    method: adaz_sampling
+    num_steps: 30
+    enable_m1_hybrid_reflection: true
+    reflection_window: [0.05, 0.60]
+    tau_exact: 0.8346
+    max_exact_reflections: 4
+    z2_eta: 0.25
+    enable_m2_branch_pruning: true
+    pruning_start_ratio: 0.65
+    tau_branch_curv: 0.4377
+    tau_branch_energy: 0.0123
+    cached_guidance_decay: 0.85
+    enable_m3_step_skipping: true
+    protected_first_steps: 3
+    protected_last_steps: 2
+    tau_skip: 0.0323
+    max_consecutive_skips: 1
+    forecast_order: 2

@@ -1,0 +1,30 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Local experiment outputs, checkpoints, and private working notes (kept locally, never pushed)
+outputs/
+results/
+checkpoints/
+local_notes/
+*.pt
+*.pth
+*.safetensors
+
+# Ignore generated images everywhere EXCEPT curated README showcase assets
+*.png
+*.jpg
+*.jpeg
+!assets/
+!assets/*.png
+!assets/*.jpg
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

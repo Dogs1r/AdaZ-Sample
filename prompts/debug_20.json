@@ -1,0 +1,26 @@
+[
+  {"id": "simple_01", "category": "simple", "prompt": "a photo of a red apple on a wooden table"},
+  {"id": "simple_02", "category": "simple", "prompt": "a golden retriever sitting on green grass in sunlight"},
+  {"id": "simple_03", "category": "simple", "prompt": "a ceramic coffee mug beside an open book"},
+  {"id": "simple_04", "category": "simple", "prompt": "a snow-covered mountain peak under a clear blue sky"},
+  {"id": "simple_05", "category": "simple", "prompt": "a vintage yellow bicycle parked against a brick wall"},
+
+  {"id": "counting_01", "category": "counting", "prompt": "three red apples and two green pears arranged on a white plate"},
+  {"id": "counting_02", "category": "counting", "prompt": "four ceramic coffee cups lined up neatly on a kitchen counter"},
+  {"id": "counting_03", "category": "counting", "prompt": "five colorful hot air balloons floating over a valley at sunrise"},
+  {"id": "counting_04", "category": "counting", "prompt": "two orange cats and one black dog sitting together on a sofa"},
+
+  {"id": "color_attr_01", "category": "color_attribution", "prompt": "a blue cube resting on top of a red sphere next to a yellow pyramid"},
+  {"id": "color_attr_02", "category": "color_attribution", "prompt": "a woman wearing a green hat and a purple scarf holding a yellow umbrella"},
+  {"id": "color_attr_03", "category": "color_attribution", "prompt": "a white cat wearing red sunglasses standing on a blue skateboard"},
+  {"id": "color_attr_04", "category": "color_attribution", "prompt": "a red car parked to the left of a silver bicycle in front of a blue house"},
+
+  {"id": "spatial_01", "category": "spatial", "prompt": "a small teddy bear sitting inside a glass bowl to the right of a tall candlestick"},
+  {"id": "spatial_02", "category": "spatial", "prompt": "a black backpack hanging behind a wooden chair underneath a round wall clock"},
+  {"id": "spatial_03", "category": "spatial", "prompt": "a potted cactus perched on the top shelf above a row of blue hardcover books"},
+
+  {"id": "anatomy_01", "category": "anatomy_hands", "prompt": "close-up portrait of a young pianist playing a grand piano, clearly visible fingers on keys, natural lighting"},
+  {"id": "anatomy_02", "category": "anatomy_hands", "prompt": "a smiling chef holding up five fingers with one hand and a wooden spoon with the other in a bright kitchen"},
+  {"id": "text_01", "category": "text_rendering", "prompt": "a cozy wooden cafe storefront with a chalkboard sign reading FRESH COFFEE DAILY"},
+  {"id": "complex_01", "category": "complex_scene", "prompt": "an astronaut in a white spacesuit drinking iced tea with a straw while riding a brown horse on Mars, photorealistic"}
+]
